@@ -4,10 +4,17 @@ from __future__ import annotations
 def divide(a: float, b: float) -> float:
     """Divide a by b.
 
-    Intentional low-risk bug for Virtual-dev-team Level 5 testing:
-    raises ZeroDivisionError when b == 0 instead of raising ValueError
-    or returning a safe fallback.
+    Raises:
+        ValueError: if ``a`` or ``b`` is missing (``None``) or not a number,
+            or if ``b`` is zero. A clear ``ValueError`` is raised instead of
+            letting a ``ZeroDivisionError`` leak to the caller.
     """
+    if a is None or b is None:
+        raise ValueError("a and b must be provided and must be numbers")
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise ValueError("a and b must be numbers")
+    if b == 0:
+        raise ValueError("b must not be zero")
     return a / b
 
 
