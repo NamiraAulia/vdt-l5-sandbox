@@ -4,10 +4,11 @@ from __future__ import annotations
 def divide(a: float, b: float) -> float:
     """Divide a by b.
 
-    Intentional low-risk bug for Virtual-dev-team Level 5 testing:
-    raises ZeroDivisionError when b == 0 instead of raising ValueError
-    or returning a safe fallback.
+    Raises:
+        ValueError: if ``b`` is zero (division by zero is not allowed).
     """
+    if b == 0:
+        raise ValueError("b must not be zero")
     return a / b
 
 
