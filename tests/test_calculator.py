@@ -1,0 +1,16 @@
+import unittest
+
+from app.calculator import calculate_discount, divide
+
+
+class TestCalculator(unittest.TestCase):
+    def test_divide_normal(self) -> None:
+        self.assertEqual(divide(10, 2), 5.0)
+
+    def test_calculate_discount(self) -> None:
+        self.assertEqual(calculate_discount(100.0, 20.0), 80.0)
+        self.assertEqual(calculate_discount(50.0, 0.0), 50.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
